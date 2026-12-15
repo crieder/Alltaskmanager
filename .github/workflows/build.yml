@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Tests
+        working-directory: src-tauri
+        run: cargo test --release
+      - name: Bauen
+        working-directory: src-tauri
+        run: cargo build --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: alltaskmanager-windows
+          path: src-tauri/target/release/alltaskmanager.exe

@@ -1,0 +1,25 @@
+/* Alltaskmanager – Farbtokens (Design-Team, 15.11.2026). Umsetzung in der Oberfläche durch das GUI-Team.
+   Farbwelt „Tiefsee und Koralle“. Kontraste gegen den jeweiligen Grund stehen in ci.html. */
+:root {
+  --bg: #f4f8f8;       --surface: #ffffff;  --ink: #10272d;   --muted: #4f6469;
+  --line: #d3dfe1;     --edge: #7d9499;
+  --head: #0f3640;     --on-head: #ffffff;  --koralle: #ff7a59;   /* Kopfleiste, Marke */
+  --primary: #c43d1c;  --primary-hover: #a8321a; --primary-press: #8f2a16; --on-primary: #ffffff;  /* nur die eine Hauptaktion */
+  --focus: #127c8c;    --select: #e3f3f5;   /* Fokusrahmen, Auswahl */
+  --sand: #ffd8a8;     --cyan: #8ce0e8;     /* Akzente, nie als Textfarbe */
+  --load-low: #0b7285; --load-mid: #9a5b00; --load-high: #8f1d1d; --on-load: #ffffff;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1c21;       --surface: #12272d;  --ink: #eaf4f5;   --muted: #9db3b8;
+  --line: #24414a;     --edge: #5f7a80;
+  --primary-hover: #a8321a; --primary-press: #8f2a16;
+  --focus: #8ce0e8;    --select: #17414a;
+  --load-low: #66d9e8; --load-mid: #ffc861; --load-high: #ff8787; --on-load: #12111a;
+} }
+:root[data-theme="dark"] {
+  --bg: #0b1c21;       --surface: #12272d;  --ink: #eaf4f5;   --muted: #9db3b8;
+  --line: #24414a;     --edge: #5f7a80;
+  --primary-hover: #a8321a; --primary-press: #8f2a16;
+  --focus: #8ce0e8;    --select: #17414a;
+  --load-low: #66d9e8; --load-mid: #ffc861; --load-high: #ff8787; --on-load: #12111a;
+}

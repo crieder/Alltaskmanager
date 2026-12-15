@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alltaskmanager</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="win" id="win">
+  <div class="hd">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#0f3640"/><path d="M46 66C40 84 30 88 22 98" fill="none" stroke="#ff7a59" stroke-width="12" stroke-linecap="round"/><path d="M64 70C64 82 64 94 64 106" fill="none" stroke="#ff7a59" stroke-width="12" stroke-linecap="round"/><path d="M82 66C88 84 98 88 106 98" fill="none" stroke="#ff7a59" stroke-width="12" stroke-linecap="round"/><ellipse cx="64" cy="50" rx="36" ry="30" fill="#ff7a59"/><ellipse cx="52" cy="50" rx="10" ry="10" fill="#fff"/><ellipse cx="54" cy="51" rx="6" ry="6" fill="#3b1f1a"/><ellipse cx="76" cy="50" rx="10" ry="10" fill="#fff"/><ellipse cx="78" cy="51" rx="6" ry="6" fill="#3b1f1a"/></svg>
+      Alltaskmanager <small id="hVer"></small>
+    </div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" data-ph="search-placeholder"></label>
+    <div class="views" role="tablist">
+      <button role="tab" data-v="processes" aria-selected="true" data-k="view-processes"></button>
+      <button role="tab" data-v="browsers" aria-selected="false" data-k="view-browsers"></button>
+      <button role="tab" data-v="tabs" aria-selected="false" data-k="view-tabs"></button>
+      <button role="tab" data-v="performance" aria-selected="false" data-k="view-performance"></button>
+    </div>
+    <button class="more" id="more" aria-haspopup="true">⋯</button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <button data-m="settings" data-k="menu-settings"></button>
+    <button data-m="about" data-k="menu-about"></button>
+  </div>
+  <div class="body" id="body">
+    <nav class="side" id="side"></nav>
+    <div class="tablewrap" id="content"></div>
+  </div>
+  <div class="ft">
+    <span class="stat" id="stCpu"></span>
+    <span class="stat" id="stMem"></span>
+    <span class="stat" id="stNet"></span>
+    <span class="stat" id="stCount"></span>
+    <button class="btn" id="pause"></button>
+    <span class="spacer"></span>
+    <button class="btn primary" id="act"></button>
+  </div>
+</div>
+<div class="dlgwrap" id="dlgwrap" hidden><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
