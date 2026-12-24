@@ -1,0 +1,196 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-12-15",
+    "new": [
+      {
+        "de": [
+          "Installer",
+          "pro Benutzer, ohne Administratorrechte, mit Startmenü-Eintrag und Deinstallation; die ZIP bleibt als portable Fassung"
+        ],
+        "en": [
+          "Installer",
+          "per user, no administrator rights, with Start menu entry and uninstall; the ZIP stays as portable version"
+        ]
+      },
+      {
+        "de": [
+          "„Über Alltaskmanager“",
+          "mit Version, Kurzanleitung und Lizenz"
+        ],
+        "en": [
+          "“About Alltaskmanager”",
+          "with version, quick guide and license"
+        ]
+      }
+    ],
+    "improved": [
+      {
+        "de": [
+          "Browser-Gruppen",
+          "bleiben aufgeklappt, auch wenn Prozesstypen dazukommen oder wegfallen"
+        ],
+        "en": [
+          "Browser groups",
+          "stay expanded even when process types appear or disappear"
+        ]
+      },
+      {
+        "de": [
+          "Fenstergröße",
+          "passt samt unterer Leiste in den Arbeitsbereich, auch auf kleinen Bildschirmen"
+        ],
+        "en": [
+          "Window size",
+          "fits the work area including the bottom bar, also on small screens"
+        ]
+      },
+      {
+        "de": [
+          "Barrierefreiheit",
+          "das Suchfeld hat einen Namen für Bildschirmleser"
+        ],
+        "en": [
+          "Accessibility",
+          "the search box has a name for screen readers"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "de": [
+          "Namenlose Kindprozesse",
+          "tragen jetzt den Namen ihres Typs"
+        ],
+        "en": [
+          "Unnamed child processes",
+          "now carry the name of their type"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.3.1",
+    "date": "2026-12-06",
+    "new": [
+      {
+        "de": [
+          "Tab in den Vordergrund",
+          "per Doppelklick oder Kontextmenü"
+        ],
+        "en": [
+          "Bring tab to front",
+          "by double-click or context menu"
+        ]
+      }
+    ],
+    "improved": [
+      {
+        "de": [
+          "Last messen",
+          "zeigt bei allen Tabprozessen Titel und Domain"
+        ],
+        "en": [
+          "Measure load",
+          "shows title and domain for every tab process"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-12-06",
+    "new": [
+      {
+        "de": [
+          "Ansicht Tabs",
+          "Titel, Domain, Tab nach vorn holen und Lastmessung"
+        ],
+        "en": [
+          "Tabs view",
+          "title, domain, bring a tab to the front and load measurement"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.2.2",
+    "date": "2026-11-19",
+    "improved": [
+      {
+        "de": [
+          "Ruhige Liste",
+          "die Reihenfolge friert ein, solange Maus, Menü oder Dialog aktiv sind"
+        ],
+        "en": [
+          "Calm list",
+          "the order freezes while mouse, menu or dialog are active"
+        ]
+      },
+      {
+        "de": [
+          "Schmale Fenster",
+          "der Aktionsknopf bleibt sichtbar"
+        ],
+        "en": [
+          "Narrow windows",
+          "the action button stays visible"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "de": [
+          "Elternprozess",
+          "zählt nur, wenn er älter ist als das Kind"
+        ],
+        "en": [
+          "Parent process",
+          "only counts if it is older than the child"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.2.1",
+    "date": "2026-11-16",
+    "new": [
+      {
+        "de": [
+          "Browser-Prozesse nach Typ",
+          "gruppiert, mit Sortierung per Spaltenkopf und Zebrastreifen"
+        ],
+        "en": [
+          "Browser processes by type",
+          "grouped, with sorting by column header and zebra stripes"
+        ]
+      },
+      {
+        "de": [
+          "Prozessbaum",
+          "zum Aufklappen, mit Gesamtzeile, Diensten je Prozess und Kontextmenü mit Priorität"
+        ],
+        "en": [
+          "Process tree",
+          "expandable, with a total row, services per process and a context menu with priority"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-11-15",
+    "new": [
+      {
+        "de": [
+          "Erste Fassung",
+          "Prozessliste, Browser-Gruppierung, Beenden, Deutsch und Englisch"
+        ],
+        "en": [
+          "First version",
+          "process list, browser grouping, ending processes, German and English"
+        ]
+      }
+    ]
+  }
+]
