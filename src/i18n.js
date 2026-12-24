@@ -1,4 +1,4 @@
-// Wortlaute DE/EN (GUI-Team, freigegeben 15.11.2026). Index 0 = Deutsch, 1 = English.
+// Wortlaute DE/EN. Index 0 = Deutsch, 1 = English.
 export const T = {
   "search-placeholder": ["Prozess, Tab oder PID suchen …", "Search process, tab or PID…"],
   "view-processes": ["Prozesse", "Processes"],
@@ -72,7 +72,7 @@ Object.assign(T, {
   "about-text": ["Alltaskmanager – Prozesse und Browser-Tabs. Alles bleibt auf diesem Rechner, es gibt keine Telemetrie.", "Alltaskmanager – processes and browser tabs. Everything stays on this computer, no telemetry."],
   "net-unavailable": ["Netzwerkwerte je Prozess sind in dieser Version noch nicht verfügbar; die Summe zeigt die Statusleiste.", "Network values per process are not available in this version yet; the status bar shows the total."],
 });
-// NEU 0.2.0 (GUI-Freigabe 16.11.2026)
+// Neu in 0.2.0
 Object.assign(T, {
   "total-pc": ["Gesamt (dieser PC)", "Total (this PC)"],
   "col-detail": ["Details", "Details"],
@@ -91,7 +91,7 @@ Object.assign(T, {
   "side-top": ["Größte Verbraucher", "Top consumers"],
   "side-top-tip": ["Doppelklick springt zum Prozess.", "Double-click jumps to the process."],
 });
-// NEU 0.2.1 (GUI-Freigabe 16.11.2026)
+// Neu in 0.2.1
 Object.assign(T, {
   "grp-tab": ["Tabs", "Tabs"],
   "grp-extension": ["Erweiterungen", "Extensions"],
@@ -100,7 +100,7 @@ Object.assign(T, {
   "grp-utility": ["Hilfsprozesse", "Helper processes"],
   "sort-tip": ["Klicke, um danach zu sortieren.", "Click to sort by this column."],
 });
-// NEU 0.3.0 (GUI-Freigabe 06.12.2026)
+// Neu in 0.3.0
 Object.assign(T, {
   "view-tabs": ["Tabs", "Tabs"],
   "col-title": ["Titel", "Title"],
@@ -129,16 +129,16 @@ Object.assign(T, {
   "tabs-shared-tip": ["Dieser Prozess gehört zu {n} Tabs; die Werte gelten für alle zusammen.", "This process belongs to {n} tabs; the values apply to all of them together."],
   "tabs-unloaded-tip": ["Kein eigener Wert: Der Tab ist nicht geladen oder gehört nicht zu Firefox.", "No value of its own: the tab is not loaded or does not belong to Firefox."],
 });
-// NEU 0.2.2 (GUI-Freigabe 16.11.2026)
+// Neu in 0.2.2
 Object.assign(T, {
   "confirm-end-tabproc": ["Dieser Prozess gehört zu einem oder mehreren Tabs; Beenden schließt alle Tabs darin. Willst Du „{name}“ (PID {pid}) wirklich beenden?", "This process belongs to one or more tabs; ending it closes all tabs in it. Do you really want to end “{name}” (PID {pid})?"],
 });
-// NEU 0.3.1 (GUI-Freigabe 06.12.2026)
+// Neu in 0.3.1
 Object.assign(T, {
   "ctx-front": ["In den Vordergrund", "Bring to front"],
   "tab-proc-hint": ["Titel und Domain erscheinen nach „Last messen“ in der Ansicht Tabs.", "Run “Measure load” in the Tabs view to see title and domain."],
 });
-// NEU 1.0.0 (GUI-Freigabe 15.12.2026)
+// Neu in 1.0.0
 Object.assign(T, {
   "about-version": ["Version {v}", "Version {v}"],
   "about-guide-h": ["Kurzanleitung", "Quick guide"],

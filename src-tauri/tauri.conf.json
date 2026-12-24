@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "identifier": "at.foryou.solutions.alltaskmanager",
   "build": {
-    "frontendDist": "../src"
+    "beforeBuildCommand": "node tools/ui-build.mjs || node ../tools/ui-build.mjs",
+    "frontendDist": "../build/ui"
   },
   "app": {
     "withGlobalTauri": true,

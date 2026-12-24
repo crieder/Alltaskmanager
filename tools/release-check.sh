@@ -7,3 +7,6 @@ if [ -n "$bad" ]; then
   echo "FEHLER: Klartext-E-Mail-Adresse gefunden (nur 'name [at] domain' erlaubt):"; echo "$bad"; exit 1
 fi
 echo "OK: keine Klartext-E-Mail-Adressen."
+# Gebaute Oberfläche ohne Kommentare und ohne interne Vermerke (CEO, Owner, Inhaber, GUI-Team, _vN …)
+node --test tools/ >/dev/null || { echo "FEHLER: Tests für tools/ui-build.mjs"; exit 1; }
+node tools/ui-build.mjs || exit 1

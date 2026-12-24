@@ -1,4 +1,4 @@
-/* Layout aus der freigegebenen GUI-Vorschau (docs/layout-vorschau.html); Farben aus tokens.css */
+/* Layout; Farben aus tokens.css */
 * { box-sizing: border-box; }
 body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
 /* Fenster */
@@ -90,7 +90,7 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 tr { cursor: default; }
 
 /* 0.2.0: Ampel, Baum, Gesamtzeile, Kontextmenü */
-:root { --ok: #1e7d46; }  /* Ampel-Grün: Vorschlag, Freigabe durch Design offen */
+:root { --ok: #1e7d46; }  /* Ampel-Grün */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #5fd38d; } }
 :root[data-theme="dark"] { --ok: #5fd38d; }
 .load::before { content: "● "; }
