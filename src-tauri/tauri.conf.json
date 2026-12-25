@@ -14,7 +14,7 @@
         "title": "Alltaskmanager",
         "width": 1180,
         "height": 720,
-        "minWidth": 760,
+        "minWidth": 640,
         "minHeight": 420,
         "visible": false,
         "decorations": false
