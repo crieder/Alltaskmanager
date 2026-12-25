@@ -22,17 +22,17 @@
       <button role="tab" data-v="tabs" aria-selected="false" data-k="view-tabs"></button>
       <button role="tab" data-v="performance" aria-selected="false" data-k="view-performance"></button>
     </div>
-    <button class="more" id="more" aria-haspopup="true">⋯</button>
+    <button class="more" id="more" aria-haspopup="menu" aria-expanded="false">⋯</button>
     <div class="cap"><button id="capMin">&#xE921;</button><button id="capMax">&#xE922;</button><button id="capClose" class="close">&#xE8BB;</button></div>
   </div>
-  <div class="menu" id="menu" hidden>
+  <div class="menu" id="menu" role="menu" hidden>
     <button class="mv" data-mv="processes" data-k="view-processes" role="menuitemradio" aria-checked="true"></button>
     <button class="mv" data-mv="browsers" data-k="view-browsers" role="menuitemradio" aria-checked="false"></button>
     <button class="mv" data-mv="tabs" data-k="view-tabs" role="menuitemradio" aria-checked="false"></button>
     <button class="mv" data-mv="performance" data-k="view-performance" role="menuitemradio" aria-checked="false"></button>
     <div class="sep mv"></div>
-    <button data-m="settings" data-k="menu-settings"></button>
-    <button data-m="about" data-k="menu-about"></button>
+    <button data-m="settings" data-k="menu-settings" role="menuitem"></button>
+    <button data-m="about" data-k="menu-about" role="menuitem"></button>
   </div>
   <div class="body" id="body">
     <nav class="side" id="side"></nav>

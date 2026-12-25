@@ -511,8 +511,9 @@ document.querySelectorAll(".views button").forEach((b) => (b.onclick = () => set
 $("q").addEventListener("input", render);
 $("pause").onclick = () => { paused = !paused; applyStatic(); if (!paused) poll(); };
 $("act").onclick = () => (view === "tabs" ? frontTab() : endSelected());
-$("more").onclick = (e) => { e.stopPropagation(); $("menu").hidden = !$("menu").hidden; };
-document.addEventListener("click", () => ($("menu").hidden = true));
+const menuItems = () => [...$("menu").querySelectorAll("button")].filter((b) => b.offsetParent);
+$("more").onclick = (e) => { e.stopPropagation(); $("menu").hidden = !$("menu").hidden; $("more").setAttribute("aria-expanded", String(!$("menu").hidden)); if (!$("menu").hidden) menuItems()[0]?.focus(); };
+document.addEventListener("click", () => { $("menu").hidden = true; $("more").setAttribute("aria-expanded", "false"); });
 $("menu").addEventListener("click", (e) => {
   const m = e.target.closest("[data-m]")?.dataset.m, mv = e.target.closest("[data-mv]")?.dataset.mv;
   $("menu").hidden = true;
@@ -526,6 +527,13 @@ $("menu").addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
+  if (!$("menu").hidden && ["ArrowDown", "ArrowUp", "Escape"].includes(e.key)) {
+    e.preventDefault();
+    if (e.key === "Escape") { $("menu").hidden = true; $("more").setAttribute("aria-expanded", "false"); $("more").focus(); return; }
+    const it = menuItems(), i = it.indexOf(document.activeElement), d = e.key === "ArrowDown" ? 1 : -1;
+    it[(i + d + it.length) % it.length]?.focus();
+    return;
+  }
   if (e.key === "Escape") { hideCtx(); if (!$("dlgwrap").hidden) closeDlg(); else if ($("q").value) { $("q").value = ""; render(); } }
   else if (e.key === "f" && e.ctrlKey) { e.preventDefault(); $("q").focus(); }
   else if (view === "tabs") {
