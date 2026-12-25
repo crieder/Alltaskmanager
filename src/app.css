@@ -27,7 +27,7 @@ body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-u
 .hd .more { flex: none; width: 32px; height: 30px; padding: 0; text-align: center; box-sizing: border-box; }
 .hd .views button:hover, .hd .more:hover { background: var(--cap-hover); }
 .hd .views button:active, .hd .more:active { background: var(--cap-press); }
-.hd .cap { display: flex; align-self: stretch; flex: none; margin-left: -4px; }
+.hd .cap { display: flex; align-self: stretch; flex: none; margin-left: -4px; position: relative; z-index: 11; }  /* über der Dialog-Abdunklung */
 .hd .cap button { all: unset; box-sizing: border-box; width: 46px; display: grid; place-items: center; color: var(--on-head); font: 10px "Segoe Fluent Icons", "Segoe MDL2 Assets"; cursor: default; transition: background 90ms; }
 .hd .cap button:hover { background: var(--cap-hover); }
 .hd .cap button:active { background: var(--cap-press); transition: none; }
@@ -91,12 +91,9 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 .tile .bar i { display: block; height: 100%; background: var(--load-low); }
 .tile ol { margin: 6px 0 0; padding-left: 18px; }
 
-@media (max-width: 760px) {
-  .body { grid-template-columns: 44px 1fr; }
-  .body .side .nm, .body .side .sum, .body .side .off, .body .side .lbl { display: none; }
-}
 .dlgwrap { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 10; }
 .dlgwrap[hidden] { display: none; }
+.dlgdrag { position: absolute; top: 0; left: 0; right: 138px; height: 44px; }  /* Fenster bei offenem Dialog verschiebbar */
 .dlg { border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); padding: 16px; width: min(460px, 92vw); box-shadow: 0 6px 24px rgba(0,0,0,.3); max-height: 90vh; overflow: auto; }
 .dlg h3 { margin: 0 0 8px; font-size: 16px; }
 .dlg p { margin: 0 0 12px; }

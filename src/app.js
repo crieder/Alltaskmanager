@@ -120,8 +120,9 @@ function build(list, flat) {
 function renderSide() {
   const s = $("side");
   const sumOf = (l) => `${pct(sum(l, "cpu"))} · ${mb(sum(l, "mem_mb"))}`;
+  const col = $("body").classList.contains("collapsed");
   const row = (id, ic, nm, sub, off) =>
-    `<button class="tbtn" data-f="${id}" aria-current="${filter === id}"><span class="ic">${esc(ic)}</span><span class="nm">${esc(nm)}</span><span class="${off ? "off" : "sum"}">${esc(sub)}</span></button>`;
+    `<button class="tbtn" data-f="${id}" aria-current="${filter === id}"${col ? ` title="${esc(nm + " – " + sub)}"` : ""}><span class="ic">${esc(ic)}</span><span class="nm">${esc(nm)}</span><span class="${off ? "off" : "sum"}">${esc(sub)}</span></button>`;
   let h = row("all", "∑", t("side-all"), sumOf(data.procs)) + `<div class="sep"></div>`;
   for (const b of data.browsers) {
     h += b.running ? row(b.id, initial(b.name), b.name, sumOf(data.procs.filter((p) => p.group === b.id))) : row(b.id, initial(b.name), b.name, t("browser-not-running"), true);
@@ -131,9 +132,8 @@ function renderSide() {
   const top = [...data.procs].sort((a, b) => b.cpu - a.cpu).slice(0, 5);
   h += `<div class="sep"></div><div class="hd2 lbl" title="${esc(t("side-top-tip"))}">${t("side-top")}</div>`;
   top.forEach((p, i) => {
-    h += `<button class="tbtn top" data-goto="${p.pid}" title="${esc(t("side-top-tip"))}"><span class="ic">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="sum">${cellL(pct(p.cpu), lamp(p.cpu, 15, 50))} ${mb(p.mem_mb)}</span></button>`;
+    h += `<button class="tbtn top" data-goto="${p.pid}" title="${esc(col ? `${p.name} – ${pct(p.cpu)} · ${mb(p.mem_mb)}` : t("side-top-tip"))}"><span class="ic">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="sum">${cellL(pct(p.cpu), lamp(p.cpu, 15, 50))} ${mb(p.mem_mb)}</span></button>`;
   });
-  const col = $("body").classList.contains("collapsed");
   h += `<button class="collapse" id="coll" title="${t(col ? "side-expand" : "side-collapse")}">${col ? "»" : "« <span class=lbl>" + t("side-collapse") + "</span>"}</button>`;
   s.innerHTML = h;
 }
@@ -496,7 +496,7 @@ $("side").addEventListener("dblclick", (e) => {
 $("side").addEventListener("mousedown", (e) => {
   if (e.target.closest("[data-goto]")) return;
   sideHover = false;
-  if (e.target.closest("#coll")) { $("body").classList.toggle("collapsed"); render(); sideHover = true; return; }
+  if (e.target.closest("#coll")) { const c = $("body").classList.toggle("collapsed"); if (!narrow.matches) wideCollapsed = c; render(); sideHover = true; return; }
   const b = e.target.closest("[data-f]");
   if (b) { filter = b.dataset.f; if (view === "performance") setView("processes"); render(); sideHover = true; }
 });
@@ -550,6 +550,13 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("visibilitychange", poll);
+
+// --- Linke Leiste: unter 1000 px eingeklappt, darüber die letzte Wahl ---
+const narrow = matchMedia("(max-width: 999px)");
+let wideCollapsed = false;
+function fitSide() { $("body").classList.toggle("collapsed", narrow.matches || wideCollapsed); }
+narrow.addEventListener("change", () => { fitSide(); render(); });
+fitSide();
 
 // --- Eigene Titelleiste ---
 const appWin = window.__TAURI__?.window?.getCurrentWindow();
