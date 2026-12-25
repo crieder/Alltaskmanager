@@ -39,18 +39,19 @@ body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-u
 @media (max-width: 960px) { .hd .brand small { display: none; } }
 @media (max-width: 880px) { .hd { gap: 8px; } .hd .brand .nm { display: none; } .hd .cap { margin-left: 0; } #menu { right: 146px; } }
 @media (max-width: 700px) { .hd { gap: 6px; } .hd .views { gap: 0; } .hd .views button { padding: 4px 6px; } #menu { right: 144px; } }
-/* Schmal (angedockt bei 150/200 %): Fensterknöpfe bleiben sichtbar, Ansichten ins Menü */
-.hd .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+/* Unter 640 px (halbseitig angedockt bei 150 und 200 %): Ansichten stehen im Menü. Das Logo wird nie schmaler. */
+.hd .brand { flex: none; }
 .menu .mv { display: none; }
+.menu [data-mv] { position: relative; padding-left: 30px; }
 .menu [data-mv][aria-checked="true"] { font-weight: 600; }
-.menu [data-mv][aria-checked="true"]::before { content: "✓ "; }
-@media (max-width: 600px) {
+.menu [data-mv][aria-checked="true"]::before { content: "✓"; position: absolute; left: 10px; }
+@media (max-width: 639px) {
   .hd .views { display: none; }
   .hd .search { flex: 1 1 32px; min-width: 32px; padding: 4px 6px; }
-  .hd .drag { min-width: 8px; }
-  .menu button.mv { display: block; }
-  .menu .sep.mv { display: block; }
+  .hd .drag { flex: 0 0 24px; }
+  .menu .mv { display: block; }
 }
+@media (max-width: 359px) { #menu { right: 8px; } }
 @media (prefers-reduced-motion: reduce) { .hd .cap button { transition: none; } }
 @media (forced-colors: active) { .hd .cap button:hover { background: Highlight; color: HighlightText; } }
 
