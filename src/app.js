@@ -527,13 +527,19 @@ $("menu").addEventListener("click", (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
-  if (!$("menu").hidden && ["ArrowDown", "ArrowUp", "Escape"].includes(e.key)) {
-    e.preventDefault();
-    if (e.key === "Escape") { $("menu").hidden = true; $("more").setAttribute("aria-expanded", "false"); $("more").focus(); return; }
-    const it = menuItems(), i = it.indexOf(document.activeElement), d = e.key === "ArrowDown" ? 1 : -1;
-    it[(i + d + it.length) % it.length]?.focus();
+  // Offenes Menü oder Kontextmenü: keine Tastenkürzel der Tabelle (Entf würde sonst den markierten Prozess beenden)
+  if (!$("menu").hidden) {
+    const close = () => { $("menu").hidden = true; $("more").setAttribute("aria-expanded", "false"); };
+    if (e.key === "Tab") close();
+    else if (e.key === "Escape") { e.preventDefault(); close(); $("more").focus(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const it = menuItems(), i = it.indexOf(document.activeElement), d = e.key === "ArrowDown" ? 1 : -1;
+      it[(i + d + it.length) % it.length]?.focus();
+    }
     return;
   }
+  if (ctx) { if (e.key === "Escape") hideCtx(); return; }
   if (e.key === "Escape") { hideCtx(); if (!$("dlgwrap").hidden) closeDlg(); else if ($("q").value) { $("q").value = ""; render(); } }
   else if (e.key === "f" && e.ctrlKey) { e.preventDefault(); $("q").focus(); }
   else if (view === "tabs") {
