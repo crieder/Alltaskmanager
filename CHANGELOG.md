@@ -1,11 +1,18 @@
 # Änderungen
 
-## 1.0.1 (Datum beim Build)
+## 1.0.1 (2026-12-25)
 - Neues Logo: Prozessor mit Pulslinie, in Programm, Installer, Kopfleiste und README.
 - Eigene Titelleiste mit Minimieren, Maximieren und Schließen; der Name steht nur noch einmal da.
 - Die Spalte „Details“ wird als einzige schmaler, kein waagrechter Scrollbalken mehr bei 1180 px.
 - Schmale Fenster: Die Kopfleiste bleibt einzeilig, zuerst wird das Suchfeld schmaler.
 - Die Oberfläche wird ohne Kommentare ausgeliefert.
+- Sehr schmale Fenster (etwa halbseitig angedockt bei 150 oder 200 %): Die Ansichten stehen im Menü „⋯“, Minimieren, Maximieren und Schließen bleiben immer sichtbar.
+- Linke Leiste unter 1000 px Fensterbreite eingeklappt, mit Tooltips für Name und Werte.
+- Dunkelmodus: auch die Auswahlfelder in den Einstellungen sind dunkel.
+- Das Menü „⋯“ lässt sich mit Pfeiltasten, Enter und Escape bedienen.
+- Bei offenem Dialog lässt sich das Fenster verschieben, minimieren und schließen.
+- Schmale Fußleiste: „Anhalten“ und „Prozess beenden“ stehen zusammen rechts.
+- Behoben: Entf wirkte bei offenem Menü auf den markierten Prozess.
 
 ## 1.0.0 (2026-12-15)
 - Installer (NSIS, pro Benutzer, ohne Administratorrechte) mit Startmenü-Eintrag und Deinstallation; die ZIP bleibt als portable Fassung.

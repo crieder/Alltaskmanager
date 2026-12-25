@@ -1,7 +1,7 @@
 [
   {
     "version": "1.0.1",
-    "date": "",
+    "date": "2026-12-25",
     "new": [
       {
         "de": [
@@ -22,6 +22,16 @@
           "Own title bar",
           "minimize, maximize and close right in the header, the name appears only once"
         ]
+      },
+      {
+        "de": [
+          "Ansichten im Menü",
+          "in sehr schmalen Fenstern, etwa halbseitig angedockt bei 150 oder 200 %, stehen Prozesse, Browser, Tabs und Leistung im Menü „⋯“"
+        ],
+        "en": [
+          "Views in the menu",
+          "in very narrow windows, such as snapped to half the screen at 150 or 200 %, Processes, Browsers, Tabs and Performance move into the “⋯” menu"
+        ]
       }
     ],
     "improved": [
@@ -37,12 +47,62 @@
       },
       {
         "de": [
+          "Linke Leiste",
+          "unter 1000 px Fensterbreite eingeklappt, Tooltips zeigen Name und Werte"
+        ],
+        "en": [
+          "Sidebar",
+          "collapsed below 1000 px window width, tooltips show name and values"
+        ]
+      },
+      {
+        "de": [
+          "Dunkelmodus",
+          "auch die Auswahlfelder in den Einstellungen sind dunkel"
+        ],
+        "en": [
+          "Dark mode",
+          "the drop-down lists in the settings are dark as well"
+        ]
+      },
+      {
+        "de": [
+          "Tastatur",
+          "das Menü „⋯“ lässt sich mit Pfeiltasten, Enter und Escape bedienen"
+        ],
+        "en": [
+          "Keyboard",
+          "the “⋯” menu works with the arrow keys, Enter and Escape"
+        ]
+      },
+      {
+        "de": [
+          "Dialoge",
+          "bei offenem Dialog lässt sich das Fenster verschieben, minimieren und schließen"
+        ],
+        "en": [
+          "Dialogs",
+          "with a dialog open, the window can still be moved, minimized and closed"
+        ]
+      },
+      {
+        "de": [
+          "Fußleiste",
+          "in schmalen Fenstern stehen „Anhalten“ und „Prozess beenden“ zusammen rechts"
+        ],
+        "en": [
+          "Footer",
+          "in narrow windows, “Pause” and “End process” stay together on the right"
+        ]
+      },
+      {
+        "de": [
           "Schmale Fenster",
-          "die Kopfleiste bleibt einzeilig, das Suchfeld wird zuerst schmaler"
+          "die Kopfleiste bleibt einzeilig, Minimieren, Maximieren und Schließen bleiben immer sichtbar"
         ],
         "en": [
           "Narrow windows",
-          "the header stays on one line, the search box shrinks first"
+          "the header stays on one line, minimize, maximize and close always stay visible"
         ]
       },
       {
@@ -53,6 +113,18 @@
         "en": [
           "Leaner program",
           "the interface ships without comments"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "de": [
+          "Tastenkürzel bei offenem Menü",
+          "Entf wirkt nicht mehr auf den markierten Prozess, solange ein Menü offen ist"
+        ],
+        "en": [
+          "Shortcuts with a menu open",
+          "Delete no longer acts on the selected process while a menu is open"
         ]
       }
     ]
