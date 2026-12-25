@@ -1,6 +1,6 @@
 /* Alltaskmanager – Farbtokens.
    Farbwelt „Tiefsee und Koralle“. Kontraste gegen den jeweiligen Grund stehen in ci.html. */
-:root {
+:root { color-scheme: light dark;
   --bg: #f4f8f8;       --surface: #ffffff;  --ink: #10272d;   --muted: #4f6469;
   --line: #d3dfe1;     --edge: #7d9499;
   --head: #0f3640;     --on-head: #ffffff;  --koralle: #ff7a59;   /* Kopfleiste, Marke */
@@ -16,7 +16,8 @@
   --focus: #8ce0e8;    --select: #17414a;
   --load-low: #66d9e8; --load-mid: #ffc861; --load-high: #ff8787; --on-load: #12111a;
 } }
-:root[data-theme="dark"] {
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark;
   --bg: #0b1c21;       --surface: #12272d;  --ink: #eaf4f5;   --muted: #9db3b8;
   --line: #24414a;     --edge: #5f7a80;
   --primary-hover: #a8321a; --primary-press: #8f2a16;

@@ -75,6 +75,7 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 .ft .stat { color: var(--muted); white-space: nowrap; }
 .ft .stat b { color: var(--ink); font-weight: 600; }
 .ft .spacer { flex: 1; }
+.ft #act { margin-left: auto; }
 .btn { font: 600 14px "Segoe UI", sans-serif; border-radius: 6px; padding: 7px 16px; cursor: pointer; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); }
 .btn.primary { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
 .btn.primary:hover { background: var(--primary-hover); }
