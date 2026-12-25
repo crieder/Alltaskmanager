@@ -74,7 +74,6 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 .ft { display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .ft .stat { color: var(--muted); white-space: nowrap; }
 .ft .stat b { color: var(--ink); font-weight: 600; }
-.ft .spacer { flex: 1; }
 .ft #act { margin-left: auto; }
 .btn { font: 600 14px "Segoe UI", sans-serif; border-radius: 6px; padding: 7px 16px; cursor: pointer; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); }
 .btn.primary { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
@@ -94,7 +93,7 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 .dlgwrap { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 10; }
 .dlgwrap[hidden] { display: none; }
 .dlgdrag { position: absolute; top: 0; left: 0; right: 138px; height: 44px; }  /* Fenster bei offenem Dialog verschiebbar */
-.dlg { border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); padding: 16px; width: min(460px, 92vw); box-shadow: 0 6px 24px rgba(0,0,0,.3); max-height: 90vh; overflow: auto; }
+.dlg { position: relative; border: 1px solid var(--edge); border-radius: 10px; background: var(--surface); padding: 16px; width: min(460px, 92vw); box-shadow: 0 6px 24px rgba(0,0,0,.3); max-height: 90vh; overflow: auto; }
 .dlg h3 { margin: 0 0 8px; font-size: 16px; }
 .dlg p { margin: 0 0 12px; }
 .dlg h4 { margin: 4px 0 6px; font-size: 13px; }
@@ -142,6 +141,5 @@ td.dot, th.dot { width: 18px; padding-right: 0; color: var(--focus); }
 /* 0.2.2: Aktionsknopf bei kleinem Fenster immer sichtbar */
 @media (max-width: 760px) {
   .ft { gap: 6px 12px; padding: 6px 10px; }
-  .ft .spacer { display: none; }
   .ft #act { order: -1; flex: 1 0 100%; }
 }

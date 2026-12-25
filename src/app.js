@@ -555,7 +555,7 @@ document.addEventListener("visibilitychange", poll);
 const narrow = matchMedia("(max-width: 999px)");
 let wideCollapsed = false;
 function fitSide() { $("body").classList.toggle("collapsed", narrow.matches || wideCollapsed); }
-narrow.addEventListener("change", () => { fitSide(); render(); });
+narrow.addEventListener("change", () => { fitSide(); sideHover = false; render(); });
 fitSide();
 
 // --- Eigene Titelleiste ---
