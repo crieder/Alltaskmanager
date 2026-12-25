@@ -26,6 +26,11 @@
     <div class="cap"><button id="capMin">&#xE921;</button><button id="capMax">&#xE922;</button><button id="capClose" class="close">&#xE8BB;</button></div>
   </div>
   <div class="menu" id="menu" hidden>
+    <button class="mv" data-mv="processes" data-k="view-processes" role="menuitemradio" aria-checked="true"></button>
+    <button class="mv" data-mv="browsers" data-k="view-browsers" role="menuitemradio" aria-checked="false"></button>
+    <button class="mv" data-mv="tabs" data-k="view-tabs" role="menuitemradio" aria-checked="false"></button>
+    <button class="mv" data-mv="performance" data-k="view-performance" role="menuitemradio" aria-checked="false"></button>
+    <div class="sep mv"></div>
     <button data-m="settings" data-k="menu-settings"></button>
     <button data-m="about" data-k="menu-about"></button>
   </div>
@@ -38,8 +43,8 @@
     <span class="stat" id="stMem"></span>
     <span class="stat" id="stNet"></span>
     <span class="stat" id="stCount"></span>
-    <button class="btn" id="pause"></button>
-    <button class="btn primary" id="act"></button>
+    <span class="btns"><button class="btn" id="pause"></button>
+    <button class="btn primary" id="act"></button></span>
   </div>
 </div>
 <div class="dlgwrap" id="dlgwrap" hidden><div class="dlgdrag" data-tauri-drag-region></div><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>

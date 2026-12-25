@@ -504,6 +504,7 @@ function setView(v) {
   view = v;
   if (v === "tabs") pollTabs(true);
   document.querySelectorAll(".views button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+  document.querySelectorAll("[data-mv]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mv === v)));
   render();
 }
 document.querySelectorAll(".views button").forEach((b) => (b.onclick = () => setView(b.dataset.v)));
@@ -513,8 +514,9 @@ $("act").onclick = () => (view === "tabs" ? frontTab() : endSelected());
 $("more").onclick = (e) => { e.stopPropagation(); $("menu").hidden = !$("menu").hidden; };
 document.addEventListener("click", () => ($("menu").hidden = true));
 $("menu").addEventListener("click", (e) => {
-  const m = e.target.closest("[data-m]")?.dataset.m;
+  const m = e.target.closest("[data-m]")?.dataset.m, mv = e.target.closest("[data-mv]")?.dataset.mv;
   $("menu").hidden = true;
+  if (mv) setView(mv);
   if (m === "settings") settings();
   if (m === "about") {
     const mail = ["office", "software.solutions.foryou.at"].join("@");

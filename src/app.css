@@ -39,6 +39,18 @@ body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-u
 @media (max-width: 960px) { .hd .brand small { display: none; } }
 @media (max-width: 880px) { .hd { gap: 8px; } .hd .brand .nm { display: none; } .hd .cap { margin-left: 0; } #menu { right: 146px; } }
 @media (max-width: 700px) { .hd { gap: 6px; } .hd .views { gap: 0; } .hd .views button { padding: 4px 6px; } #menu { right: 144px; } }
+/* Schmal (angedockt bei 150/200 %): Fensterknöpfe bleiben sichtbar, Ansichten ins Menü */
+.hd .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.menu .mv { display: none; }
+.menu [data-mv][aria-checked="true"] { font-weight: 600; }
+.menu [data-mv][aria-checked="true"]::before { content: "✓ "; }
+@media (max-width: 600px) {
+  .hd .views { display: none; }
+  .hd .search { flex: 1 1 32px; min-width: 32px; padding: 4px 6px; }
+  .hd .drag { min-width: 8px; }
+  .menu button.mv { display: block; }
+  .menu .sep.mv { display: block; }
+}
 @media (prefers-reduced-motion: reduce) { .hd .cap button { transition: none; } }
 @media (forced-colors: active) { .hd .cap button:hover { background: Highlight; color: HighlightText; } }
 
@@ -74,6 +86,7 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 .ft { display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .ft .stat { color: var(--muted); white-space: nowrap; }
 .ft .stat b { color: var(--ink); font-weight: 600; }
+.ft .btns { display: contents; }
 .ft #act { margin-left: auto; }
 .btn { font: 600 14px "Segoe UI", sans-serif; border-radius: 6px; padding: 7px 16px; cursor: pointer; border: 1px solid var(--edge); background: var(--surface); color: var(--ink); }
 .btn.primary { color: var(--on-primary); background: var(--primary); border-color: var(--primary); }
@@ -141,5 +154,6 @@ td.dot, th.dot { width: 18px; padding-right: 0; color: var(--focus); }
 /* 0.2.2: Aktionsknopf bei kleinem Fenster immer sichtbar */
 @media (max-width: 760px) {
   .ft { gap: 6px 12px; padding: 6px 10px; }
-  .ft #act { order: -1; flex: 1 0 100%; }
+  .ft .btns { display: flex; gap: 12px; margin-left: auto; }  /* schmal: Statuswerte zuerst, darunter beide Knöpfe rechts */
+  .ft #act { margin-left: 0; }
 }
