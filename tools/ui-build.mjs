@@ -21,7 +21,9 @@ function cut(out, s, i) {
   const ls = out.lastIndexOf("\n") + 1;
   const nl = s[i] === "\n" ? 1 : s[i] === "\r" && s[i + 1] === "\n" ? 2 : 0;
   if (/^[ \t]*$/.test(out.slice(ls)) && (nl || i >= s.length)) return { out: out.slice(0, ls), i: i + nl };
-  return { out: out.replace(/[ \t]+$/, ""), i };
+  const o = out.replace(/[ \t]+$/, "");
+  // mitten in der Zeile: Wortzeichen links und rechts nicht zusammenkleben (return/*x*/a)
+  return { out: /[\w$]$/.test(o) && /^[\w$]/.test(s.slice(i)) ? o + " " : o, i };
 }
 
 export function stripJs(s) {

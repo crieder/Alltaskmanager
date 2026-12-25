@@ -32,6 +32,7 @@ function applyStatic() {
   document.querySelectorAll("[data-k]").forEach((e) => (e.textContent = t(e.dataset.k)));
   document.querySelectorAll("[data-ph]").forEach((e) => { e.placeholder = t(e.dataset.ph); e.setAttribute("aria-label", e.placeholder); });
   $("more").title = t("menu-more-tip");
+  capLabels();
   $("pause").textContent = t(paused ? "status-resume" : "status-pause");
   $("pause").title = t("status-pause-tip");
 }
@@ -254,7 +255,7 @@ function renderTable() {
   const q = $("q").value.trim();
   const rows = build(visible(), !!q);
   const th = (key, label, cls = "", tip = "") => `<th data-sort="${key}" class="${cls}${sortKey === key ? " sorted" : ""}" title="${esc(tip || t("sort-tip"))}">${label}${sortKey === key ? (sortDir < 0 ? " ▼" : " ▲") : ""}</th>`;
-  let h = `<table><thead><tr>${th("name", t("col-name"))}${th("ty", t("col-type"))}${th("cpu", t("col-cpu"), "num")}${th("mem_mb", t("col-memory"), "num", t("col-memory-tip"))}${th("disk_kb", t("col-disk"), "num")}<th class="num" title="${esc(t("net-unavailable"))}">${t("col-network")}</th>${th("pid", t("col-pid"), "num")}<th aria-label="Status"></th><th>${t("col-detail")}</th></tr></thead><thead>${totalRow()}</thead><tbody>`;
+  let h = `<table><thead><tr>${th("name", t("col-name"))}${th("ty", t("col-type"))}${th("cpu", t("col-cpu"), "num")}${th("mem_mb", t("col-memory"), "num", t("col-memory-tip"))}${th("disk_kb", t("col-disk"), "num")}<th class="num" title="${esc(t("net-unavailable"))}">${t("col-network")}</th>${th("pid", t("col-pid"), "num")}<th aria-label="Status"></th><th class="detail">${t("col-detail")}</th></tr></thead><thead>${totalRow()}</thead><tbody>`;
   if (!rows.length) h += `<tr><td colspan="9" style="color:var(--muted)">${esc(t("empty-search", { q }))}</td></tr>`;
   for (const { p, lv, n, isOpen, v } of rows) {
     const lock = p.prot || p.foreign ? "🔒" : "";
@@ -549,6 +550,25 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("visibilitychange", poll);
+
+// --- Eigene Titelleiste ---
+const appWin = window.__TAURI__?.window?.getCurrentWindow();
+let maxed = false;
+function capLabels() {
+  for (const [id, k] of [["capMin", "cap-min"], ["capMax", maxed ? "cap-restore" : "cap-max"], ["capClose", "cap-close"]]) {
+    $(id).title = t(k); $(id).setAttribute("aria-label", t(k));
+  }
+  $("capMax").innerHTML = maxed ? "&#xE923;" : "&#xE922;";
+}
+async function syncMax() { maxed = !!(await appWin?.isMaximized().catch(() => false)); capLabels(); }
+$("capMin").onclick = () => appWin?.minimize();
+$("capMax").onclick = () => appWin?.toggleMaximize();
+$("capClose").onclick = () => appWin?.close();
+let maxT = 0;
+appWin?.onResized(() => { clearTimeout(maxT); maxT = setTimeout(syncMax, 100); });
+appWin?.onFocusChanged(({ payload }) => $("win").classList.toggle("inactive", !payload));
+syncMax();
+
 applyStatic();
 window.__TAURI__?.app?.getVersion().then((v) => { $("hVer").textContent = v; }).catch(() => {});
 poll(); setTimeout(poll, 400);

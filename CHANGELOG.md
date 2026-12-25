@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.0.1 (Datum beim Build)
+- Neues Logo: Prozessor mit Pulslinie, in Programm, Installer, Kopfleiste und README.
+- Eigene Titelleiste mit Minimieren, Maximieren und Schließen; der Name steht nur noch einmal da.
+- Die Spalte „Details“ wird als einzige schmaler, kein waagrechter Scrollbalken mehr bei 1180 px.
+- Schmale Fenster: Die Kopfleiste bleibt einzeilig, zuerst wird das Suchfeld schmaler.
+- Die Oberfläche wird ohne Kommentare ausgeliefert.
+
 ## 1.0.0 (2026-12-15)
 - Installer (NSIS, pro Benutzer, ohne Administratorrechte) mit Startmenü-Eintrag und Deinstallation; die ZIP bleibt als portable Fassung.
 - „Über Alltaskmanager“ mit Version, Kurzanleitung, Impressum und Lizenz.

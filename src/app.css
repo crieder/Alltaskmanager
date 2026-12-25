@@ -14,6 +14,33 @@ body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-u
 .hd .views button[aria-selected="true"] { border-bottom-color: var(--koralle); font-weight: 600; }
 .hd .views button:focus-visible, .hd .more:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .hd .more { all: unset; cursor: pointer; padding: 2px 10px; border-radius: 6px; font-size: 18px; line-height: 1; }
+/* Eigene Titelleiste (1.0.1) */
+.win { grid-template-columns: minmax(0, 1fr); }  /* sonst drückt die Kopfzeile das Fenster breiter und Schließen rutscht hinaus */
+.hd { flex-wrap: nowrap; height: 44px; padding: 0 0 0 12px; user-select: none; --cap-hover: #2c4e57; --cap-press: #4a666e; }
+.hd .brand svg { flex: none; pointer-events: none; }
+.hd .search { flex: 0 1 320px; min-width: 96px; max-width: none; height: 30px; }
+.hd .search input { text-overflow: ellipsis; }
+.hd .search input::placeholder { text-overflow: ellipsis; }
+.hd .drag { flex: 1 1 0; min-width: 24px; align-self: stretch; }
+.hd .views { margin-left: 0; flex: none; }
+.hd .views button { white-space: nowrap; }
+.hd .more { flex: none; width: 32px; height: 30px; padding: 0; text-align: center; box-sizing: border-box; }
+.hd .views button:hover, .hd .more:hover { background: var(--cap-hover); }
+.hd .views button:active, .hd .more:active { background: var(--cap-press); }
+.hd .cap { display: flex; align-self: stretch; flex: none; margin-left: -4px; }
+.hd .cap button { all: unset; box-sizing: border-box; width: 46px; display: grid; place-items: center; color: var(--on-head); font: 10px "Segoe Fluent Icons", "Segoe MDL2 Assets"; cursor: default; transition: background 90ms; }
+.hd .cap button:hover { background: var(--cap-hover); }
+.hd .cap button:active { background: var(--cap-press); transition: none; }
+.hd .cap .close:hover { background: #c42b1c; }
+.hd .cap .close:active { background: #a52315; }
+.hd .cap button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
+.win.inactive .hd .cap button:not(:hover) { color: rgba(255,255,255,.6); }
+#menu { right: 142px; top: 42px; }  /* Id, damit die spätere .menu-Regel es nicht überschreibt */
+@media (max-width: 960px) { .hd .brand small { display: none; } }
+@media (max-width: 880px) { .hd { gap: 8px; } .hd .brand .nm { display: none; } .hd .cap { margin-left: 0; } #menu { right: 146px; } }
+@media (max-width: 700px) { .hd { gap: 6px; } .hd .views { gap: 0; } .hd .views button { padding: 4px 6px; } #menu { right: 144px; } }
+@media (prefers-reduced-motion: reduce) { .hd .cap button { transition: none; } }
+@media (forced-colors: active) { .hd .cap button:hover { background: Highlight; color: HighlightText; } }
 
 .body { display: grid; grid-template-columns: 230px 1fr; min-height: 0; }
 .body.collapsed { grid-template-columns: 44px 1fr; }
@@ -66,8 +93,6 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 @media (max-width: 760px) {
   .body { grid-template-columns: 44px 1fr; }
   .body .side .nm, .body .side .sum, .body .side .off, .body .side .lbl { display: none; }
-  .hd .views { margin-left: 0; }
-  .hd { flex-wrap: wrap; }
 }
 .dlgwrap { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 10; }
 .dlgwrap[hidden] { display: none; }
@@ -97,7 +122,8 @@ tr { cursor: default; }
 .load.low::before { color: var(--ok); }
 .tw { cursor: pointer; user-select: none; }
 .cnt { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; }
-td.detail { color: var(--muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+th.detail, td.detail { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }  /* letzte Spalte nimmt den Rest und wird als einzige schmaler */
+td.detail { color: var(--muted); }
 thead tr.total td { position: sticky; top: var(--th-h, 31px); background: var(--surface); font-weight: 600; z-index: 1; border-bottom: 2px solid var(--edge); }
 .side .top .nm { font-weight: 400; }
 .side .hd2 { color: var(--muted); font-size: 12px; padding: 6px 8px 2px; }

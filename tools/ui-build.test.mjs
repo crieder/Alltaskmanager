@@ -22,6 +22,10 @@ test("JS: Kommentare weg, Strings, Templates und Regex bleiben", () => {
   ].join("\r\n"));
 });
 
+test("JS: Blockkommentar zwischen Wörtern lässt ein Leerzeichen", () => {
+  assert.equal(stripJs("return/*x*/a;"), "return a;");
+});
+
 test("CSS und HTML: Kommentare weg", () => {
   assert.equal(stripCss("/* weg */\na { b: \"/*x*/\"; } /* hinten */\n"), "a { b: \"/*x*/\"; }\n");
   assert.equal(stripHtml("<p>\n  <!-- weg -->\n</p>"), "<p>\n</p>");

@@ -1,5 +1,63 @@
 [
   {
+    "version": "1.0.1",
+    "date": "",
+    "new": [
+      {
+        "de": [
+          "Neues Logo",
+          "ein Prozessor mit Pulslinie, in Programm, Installer und Kopfleiste"
+        ],
+        "en": [
+          "New logo",
+          "a processor with a pulse line, in the program, installer and header"
+        ]
+      },
+      {
+        "de": [
+          "Eigene Titelleiste",
+          "Minimieren, Maximieren und Schließen direkt in der Kopfleiste, der Name steht nur noch einmal da"
+        ],
+        "en": [
+          "Own title bar",
+          "minimize, maximize and close right in the header, the name appears only once"
+        ]
+      }
+    ],
+    "improved": [
+      {
+        "de": [
+          "Spalte Details",
+          "wird als einzige schmaler, kein waagrechter Scrollbalken mehr"
+        ],
+        "en": [
+          "Details column",
+          "is the only one that shrinks, no more horizontal scroll bar"
+        ]
+      },
+      {
+        "de": [
+          "Schmale Fenster",
+          "die Kopfleiste bleibt einzeilig, das Suchfeld wird zuerst schmaler"
+        ],
+        "en": [
+          "Narrow windows",
+          "the header stays on one line, the search box shrinks first"
+        ]
+      },
+      {
+        "de": [
+          "Kleineres Programm",
+          "die Oberfläche wird ohne Kommentare ausgeliefert"
+        ],
+        "en": [
+          "Leaner program",
+          "the interface ships without comments"
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-15",
     "new": [

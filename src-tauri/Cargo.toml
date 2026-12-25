@@ -1,6 +1,6 @@
 [package]
 name = "alltaskmanager"
-version = "1.0.0"
+version = "1.0.1"
 description = "Alltaskmanager - Prozesse und Browser-Tabs"
 edition = "2021"
 publish = false

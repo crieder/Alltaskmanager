@@ -19,8 +19,10 @@ css = open(os.path.join(HERE, "tokens.css"), encoding="utf-8").read()
 light = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-f]{6})", css.split("@media")[0]))
 dark = {**light, **dict(re.findall(r"--([\w-]+):\s*(#[0-9a-f]{6})", css.split(':root[data-theme="dark"]')[1]))}
 icon = open(os.path.join(HERE, "icon", "alltaskmanager.svg"), encoding="utf-8").read()
-small = open(os.path.join(HERE, "icon", "alltaskmanager-klein.svg"), encoding="utf-8").read()
-sized = lambda s, px: s.replace('viewBox="0 0 128 128"', f'viewBox="0 0 128 128" width="{px}" height="{px}"', 1)
+small = {n: open(os.path.join(HERE, "icon", f"alltaskmanager-{n}px.svg"), encoding="utf-8").read() for n in (16, 20, 24, 32)}
+# Unter 40 px die passende Kleinfassung (auf ganze Pixel gezeichnet), sonst der Master
+pick = lambda px: icon if px >= 40 else small[min((n for n in small if n >= px), default=32)]
+sized = lambda px: pick(px).replace("<svg ", f'<svg width="{px}" height="{px}" ', 1)
 pairs = [("ink", "bg", "Text"), ("muted", "bg", "Nebentext"), ("on-primary", "primary", "Hauptaktion"), ("focus", "surface", "Fokusrahmen"),
          ("edge", "surface", "Rand von Feldern"), ("on-head", "head", "Kopfleiste"), ("koralle", "head", "Koralle auf Kopfleiste"),
          ("on-load", "load-low", "Last niedrig"), ("on-load", "load-mid", "Last mittel"), ("on-load", "load-high", "Last hoch")]
@@ -38,13 +40,13 @@ table{{border-collapse:collapse;width:100%;font-size:14px;background:var(--surfa
 .ft{{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}}.ft span{{color:var(--muted);font-size:13px}}
 button{{font:600 14px "Segoe UI",sans-serif;color:var(--on-primary);background:var(--primary);border:0;border-radius:6px;padding:8px 16px}}button:focus-visible{{outline:2px solid var(--focus);outline-offset:2px}}
 ul{{padding-left:20px}}</style>
-<main><div class="hero">{sized(icon, 96)}<div><h1>Alltaskmanager</h1><div style="color:var(--muted)">Ein Produkt von software.solutions.foryou · CI, Stand 15.11.2026</div></div></div>
-<h2>Symbol „Krake“</h2>
-<p>Eine freundliche Krake hält in ihren Armen Fenster und Tabs: Der Alltaskmanager hat alle Aufgaben gleichzeitig im Griff, Prozesse und Browser-Tabs. Die Figur steht in der Farbwelt Tiefsee und Koralle. Ab 24 px abwärts gilt die vereinfachte Fassung mit drei Armen, größeren Augen und ohne Fenster.</p>
-<div class="row">{"".join(f"<figure>{sized(icon if px > 24 else small, px)}<figcaption>{px}</figcaption></figure>" for px in (128, 64, 48, 32, 24, 16))}</div>
-<div class="row dk" style="margin-top:8px">{"".join(f"<figure>{sized(icon if px > 24 else small, px)}<figcaption>{px}</figcaption></figure>" for px in (64, 48, 32, 24, 16))}</div>
-<ul><li>Dateien in <code>design/icon/</code>: SVG (voll und klein), PNG in 16, 24, 32, 48, 64, 128, 256 px, <code>alltaskmanager.ico</code> mit allen Größen. Erzeugt mit <code>python design/make_icon.py</code>, nie von Hand ändern.</li>
-<li>Nicht erlaubt: umfärben, verzerren, Teile entfernen, Schatten oder Verlauf ergänzen.</li>
+<main><div class="hero">{sized(96)}<div><h1>Alltaskmanager</h1><div style="color:var(--muted)">Ein Produkt von software.solutions.foryou · CI, Stand 15.11.2026</div></div></div>
+<h2>Symbol „Prozessor“</h2>
+<p>Ein Prozessor mit einer Pulslinie: Der Alltaskmanager zeigt, was im Rechner gerade arbeitet, Prozesse und Browser-Tabs. Der Prozessor ist dunkelblau mit silbergrauen Kontakten, die Pulslinie korallenrot. Für 16, 20, 24 und 32 px gibt es eigene Fassungen, die auf ganze Pixel gezeichnet sind.</p>
+<div class="row">{"".join(f"<figure>{sized(px)}<figcaption>{px}</figcaption></figure>" for px in (128, 64, 48, 32, 24, 16))}</div>
+<div class="row dk" style="margin-top:8px">{"".join(f"<figure>{sized(px)}<figcaption>{px}</figcaption></figure>" for px in (64, 48, 32, 24, 16))}</div>
+<ul><li>Dateien in <code>design/icon/</code>: SVG (Master ab 40 px und vier Kleinfassungen), PNG in 16, 24, 32, 48, 64, 128, 256 px, <code>alltaskmanager.ico</code> mit allen Größen. Fertig geliefert von Design, nie von Hand ändern.</li>
+<li>Nicht erlaubt: umfärben, verzerren, Teile entfernen, Schatten oder Effekte ergänzen.</li>
 <li>Schutzraum rundum mindestens 1/8 der Symbolgröße. Kleinste Größe 16 px.</li></ul>
 <h2>Farben hell</h2><div class="grid">{sw(light)}</div>
 <h2>Farben dunkel</h2><div class="grid">{sw({k: v for k, v in dark.items() if light.get(k) != v})}</div>
@@ -56,7 +58,7 @@ ul{{padding-left:20px}}</style>
 <li><b>Koralle, Sand, Cyan</b> nur im Symbol, in kleinen Markierungen und Illustrationen, nie als Textfarbe.</li>
 <li><b>Lastskala</b> für CPU, Speicher, Netz: niedrig, mittel, hoch. Die Zahl steht immer daneben, die Stufen unterscheiden sich auch in der Helligkeit (Rot-Grün-Schwäche).</li></ul>
 <h2>Kontraste</h2><table><tr><th>Verwendung</th><th>Paar</th><th>hell</th><th>dunkel</th></tr>{rows}</table>
-<h2>Beispiel</h2><div class="app"><div class="hd">{sized(small, 22)}<b>Alltaskmanager</b></div><div class="ft"><span>CPU 23 % · RAM 61 %</span><button>Beenden</button></div></div>
+<h2>Beispiel</h2><div class="app"><div class="hd">{sized(22)}<b>Alltaskmanager</b></div><div class="ft"><span>CPU 23 % · RAM 61 %</span><button>Beenden</button></div></div>
 <h2>Schrift und Sprache</h2>
 <ul><li>Systemschrift Segoe UI, keine Webfonts.</li><li>Du-Ton mit großgeschriebener Anrede, Deutsch und Englisch.</li>
 <li>Blocksatz nur für längere Texte, sonst linksbündig. Keine Silbentrennung.</li></ul></main></html>'''

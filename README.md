@@ -1,3 +1,5 @@
+<img src="design/icon/alltaskmanager-128.png" width="128" height="128" alt="Alltaskmanager-Logo">
+
 # Alltaskmanager
 
 Der Alltaskmanager zeigt alle laufenden Prozesse unter Windows. Browser-Prozesse von Chrome, Edge und Firefox sind nach Typ gruppiert, die offenen Tabs stehen in einer eigenen Liste. So siehst Du, welcher Browser und welcher Tab gerade Rechenzeit und Arbeitsspeicher braucht.

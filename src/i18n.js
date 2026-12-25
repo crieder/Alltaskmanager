@@ -150,4 +150,9 @@ Object.assign(T, {
   "about-legal": ["Software.Solutions.ForYou.at, Inhaber: Carsten Rieder, Fischlstraße 61, 9020 Klagenfurt, Österreich. Telefon +43 664 1817841, E-Mail {mail}. UID ATU63390501. Mitglied der Wirtschaftskammer Kärnten. Gewerbewortlaut: EDV Dienstleistungen, Gewerbebehörde: Magistrat Klagenfurt. Gerichtsstand Klagenfurt.", "Software.Solutions.ForYou.at, owner: Carsten Rieder, Fischlstraße 61, 9020 Klagenfurt, Austria. Phone +43 664 1817841, email {mail}. VAT ID ATU63390501. Member of the Carinthian Chamber of Commerce. Trade license: IT services, trade authority: Magistrat Klagenfurt. Place of jurisdiction: Klagenfurt."],
   "about-mail-show": ["Adresse anzeigen", "Show address"],
   "about-license": ["Lizenz: MIT, ohne Gewähr.", "License: MIT, without warranty."],
+// Neu in 1.0.1
+  "cap-min": ["Minimieren", "Minimize"],
+  "cap-max": ["Maximieren", "Maximize"],
+  "cap-restore": ["Wiederherstellen", "Restore"],
+  "cap-close": ["Schließen", "Close"],
 });
