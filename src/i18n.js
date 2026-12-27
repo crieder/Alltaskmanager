@@ -46,6 +46,9 @@ export const T = {
   "status-resume": ["Fortsetzen", "Resume"],
   "status-pause-tip": ["Hält die Aktualisierung an, damit die Liste stillsteht.", "Pauses updating so the list stays still."],
   "perf-cpu": ["CPU", "CPU"],
+  "hist-label": ["Letzte {n} Messwerte", "Last {n} readings"],
+  "hist-wait": ["Verlauf beginnt …", "History starting …"],
+  "hist-aria": ["CPU-Verlauf, letzte {n} Messwerte: aktuell {v}, niedrigster {min}, höchster {max}, Durchschnitt {avg}", "CPU history, last {n} readings: current {v}, lowest {min}, highest {max}, average {avg}"],
   "perf-memory": ["Arbeitsspeicher", "Memory"],
   "perf-disk": ["Datenträger", "Disk"],
   "perf-network": ["Netzwerk", "Network"],
@@ -61,15 +64,15 @@ Object.assign(T, {
   "end-gone": ["Der Prozess war schon beendet.", "The process had already ended."],
   "type-tech-tip": ["Technisch: {raw}", "Technical: {raw}"],
   "set-title": ["Einstellungen", "Settings"],
-  "set-language": ["Sprache", "Language"],
+  "set-language": ["Sprache (Language)", "Language (Sprache)"],
   "set-theme": ["Darstellung", "Appearance"],
-  "set-theme-system": ["Wie Windows", "Like Windows"],
+  "set-theme-system": ["Wie System", "System default"],
   "set-theme-light": ["Hell", "Light"],
   "set-theme-dark": ["Dunkel", "Dark"],
   "set-interval": ["Aktualisierung (Sekunden)", "Update interval (seconds)"],
   "set-confirm": ["Vor dem Beenden immer nachfragen", "Always ask before ending"],
   "set-close": ["Schließen", "Close"],
-  "about-text": ["Alltaskmanager – Prozesse und Browser-Tabs. Alles bleibt auf diesem Rechner, es gibt keine Telemetrie.", "Alltaskmanager – processes and browser tabs. Everything stays on this computer, no telemetry."],
+  "about-text": ["Prozesse und Browser-Tabs im Blick.", "Processes and browser tabs at a glance."],
   "net-unavailable": ["Netzwerkwerte je Prozess sind in dieser Version noch nicht verfügbar; die Summe zeigt die Statusleiste.", "Network values per process are not available in this version yet; the status bar shows the total."],
 });
 // Neu in 0.2.0
@@ -155,4 +158,12 @@ Object.assign(T, {
   "cap-max": ["Maximieren", "Maximize"],
   "cap-restore": ["Wiederherstellen", "Restore"],
   "cap-close": ["Schließen", "Close"],
+});
+// Neu in 1.0.2
+Object.assign(T, {
+  "privacy-h": ["Datenschutz", "Privacy"],
+  "privacy-local": ["Prozesse, Tabs und Einstellungen bleiben auf diesem Rechner. Die Einstellungen liegen nur in diesem Benutzerkonto unter %LOCALAPPDATA%\\at.foryou.solutions.alltaskmanager.", "Processes, tabs and settings stay on this computer. The settings are stored only in this user account under %LOCALAPPDATA%\\at.foryou.solutions.alltaskmanager."],
+  "notice-h": ["Hinweise", "Notices"],
+  "notice-back": ["Zurück", "Back"],
+  "privacy-rights": ["Deine Rechte: Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, Kontakt über das Impressum. Beschwerden sind bei der Österreichischen Datenschutzbehörde (dsb.gv.at) möglich.", "Your rights: access, rectification, erasure and restriction of processing, contact via the legal notice. Complaints can be lodged with the Austrian Data Protection Authority (dsb.gv.at)."],
 });

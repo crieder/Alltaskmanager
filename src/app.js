@@ -7,7 +7,17 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* ohne Speicher weiterlaufen */ } },
 };
 
-let L = store.get("lang", (navigator.language || "de").startsWith("de") ? "de" : "en") === "en" ? 1 : 0;
+// Sprache: "system" (voreingestellt), "de" oder "en"; jede andere Systemsprache ergibt Englisch.
+let lang = store.get("lang", "system");
+const sysIdx = () => ((navigator.languages?.[0] || navigator.language || "").toLowerCase().startsWith("de") ? 0 : 1);
+const langIdx = () => (lang === "system" ? sysIdx() : lang === "en" ? 1 : 0);
+// Einmalig ab 1.0.2: Bis 1.0.1 schrieb jedes Schließen der Einstellungen die Sprache fest. Entspricht sie der
+// Systemsprache, war es keine bewusste Wahl: zurück auf „Wie System“.
+if (store.get("lang-v", "") !== "2") {
+  if ((lang === "de" || lang === "en") && (lang === "en" ? 1 : 0) === sysIdx()) { lang = "system"; store.set("lang", lang); }
+  store.set("lang-v", "2");
+}
+let L = langIdx();
 let theme = store.get("theme", "system");
 let confirmAlways = store.get("confirm", "1") === "1";
 let intervalS = Math.min(10, Math.max(1, Number(store.get("interval", "1")) || 1));
@@ -20,10 +30,10 @@ let timer = null;
 const GRP_ORDER = ["type-tab", "type-extension", "type-gpu", "type-network", "type-utility", "type-main", "type-app", "type-system", "type-self"];
 const t = (k, a = {}) => (T[k] ? T[k][L] : k).replace(/\{(\w+)\}/g, (_, x) => a[x] ?? "");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const fmtN = (n, d = 0) => n.toLocaleString(L ? "en-GB" : "de-AT", { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = (v) => (L ? fmtN(v, 1) + "%" : fmtN(v, 1) + " %");
-const mb = (v) => (v >= 1024 ? fmtN(v / 1024, 1) + " GB" : fmtN(v) + " MB");
-const rate = (v) => (v >= 1024 ? fmtN(v / 1024, 1) + " MB/s" : fmtN(v) + " KB/s");
+const fmtN = (n, d = 0) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v) => (L ? fmtN(v, 1) + "%" : fmtN(v, 1) + "\u00a0%");
+const mb = (v) => (v >= 1024 ? fmtN(v / 1024, 1) + "\u00a0GB" : fmtN(v) + "\u00a0MB");
+const rate = (v) => (v >= 1024 ? fmtN(v / 1024, 1) + "\u00a0MB/s" : fmtN(v) + "\u00a0KB/s");
 const sum = (l, k) => l.reduce((a, p) => a + p[k], 0);
 
 function applyStatic() {
@@ -35,6 +45,16 @@ function applyStatic() {
   capLabels();
   $("pause").textContent = t(paused ? "status-resume" : "status-pause");
   $("pause").title = t("status-pause-tip");
+  if (appVer) $("hVer").innerHTML = verHtml(appVer);
+}
+
+// Version aus dem Build (eine Stelle: Cargo.toml / tauri.conf.json), Vorabfassungen mit „Beta n“ hervorgehoben.
+let appVer = "";
+function verHtml(v) {
+  const m = /^(\d+\.\d+\.\d+)(?:-beta\.(\d+))?/.exec(v) || [v, v];
+  const beta = m[2] ? ` <b class="beta" data-tauri-drag-region>Beta ${m[2]}</b>` : "";
+  // In der Kopfzeile bei schmalem Fenster nur die Nummer (CSS), sonst „Version 1.0.2“
+  return `<span class="vl" data-tauri-drag-region>${esc(t("about-version", { v: m[1] }))}</span><span class="vs" data-tauri-drag-region>${esc(m[1])}</span>${beta}`;
 }
 
 function visible() {
@@ -201,7 +221,7 @@ function renderTabs(c) {
   const bname = (id) => data?.browsers.find((b) => b.id === id)?.name ?? id;
   const hasFf = tabs.some((x) => x.browser === "firefox");
   const btn = hasFf ? ` <button class="btn" id="measure" title="${esc(t("tabs-measure-tip"))}"${loadBusy ? " disabled" : ""}>${esc(t(loadBusy ? "tabs-measuring" : "tabs-measure"))}</button>` : "";
-  const when = loadsAt ? esc(t("tabs-measured-at", { time: loadsAt.toLocaleTimeString(L ? "en-GB" : "de-AT") })) : esc(t("tabs-no-load"));
+  const when = loadsAt ? esc(t("tabs-measured-at", { time: loadsAt.toLocaleTimeString() })) : esc(t("tabs-no-load"));
   let h = `<p class="note">${esc(tabsCount(list))} · ${when}${btn}</p>` +
     `<table><thead><tr><th class="dot"></th>` +
     (loads ? `<th class="num" title="${esc(t("col-cpu-core-tip"))}">${t("col-cpu-core")}</th><th class="num">${t("col-memory")}</th>` : "") +
@@ -276,6 +296,18 @@ function renderTable() {
   c.scrollTop = top;
 }
 
+// Neuester Wert rechts, feste Skala 0 bis 100 %
+function histChart() {
+  const n = cpuHist.length;
+  if (n < 2) return `<div class="hist"></div><div class="k">${t("hist-wait")}</div>`;
+  const x0 = HIST - n, y = (v) => (100 - v).toFixed(1);
+  const pts = cpuHist.map((v, i) => `${x0 + i},${y(v)}`).join(" ");
+  const label = t("hist-aria", { n, v: pct(cpuHist[n - 1]), min: pct(Math.min(...cpuHist)), max: pct(Math.max(...cpuHist)), avg: pct(cpuHist.reduce((a, b) => a + b, 0) / n) });
+  return `<div class="hist" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 ${HIST - 1} 100" preserveAspectRatio="none" aria-hidden="true">` +
+    `<path class="mid" d="M0 50H${HIST - 1}"/><polygon points="${x0},100 ${pts} ${HIST - 1},100"/><polyline points="${pts}"/></svg></div>` +
+    `<div class="k">${t("hist-label", { n })}</div>`;
+}
+
 function renderPerf(c) {
   const p = data.procs;
   const tile = (k, v, extra = "") => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${extra}</div>`;
@@ -284,7 +316,7 @@ function renderPerf(c) {
   const top = [...p].sort((a, b) => b.cpu - a.cpu).slice(0, 5).map((x) => `<li>${esc(x.name)} – ${pct(x.cpu)}</li>`).join("");
   const br = p.filter((x) => data.browsers.some((b) => b.id === x.group));
   c.innerHTML = `<div class="perf">` +
-    tile(t("perf-cpu"), pct(data.cpu), bar(data.cpu)) +
+    tile(t("perf-cpu"), pct(data.cpu), histChart()) +
     tile(t("perf-memory"), `${mb(data.mem_used_mb)}`, bar(memPct) + `<div class="k">${t("status-memory", { used: mb(data.mem_used_mb), total: mb(data.mem_total_mb) })}</div>`) +
     tile(t("perf-disk"), rate(sum(p, "disk_kb"))) +
     tile(t("perf-network"), rate(data.net_kb)) +
@@ -329,11 +361,17 @@ function render() {
   renderFooter();
 }
 
+// Verlauf der CPU-Last: läuft in jeder Ansicht mit; der erste Wert nach dem Start hat noch keinen Vergleich
+const HIST = 60, cpuHist = [];
+let cpuFirst = true;
+
 let busy = false;
 async function poll() {
   if (paused || busy || document.hidden) return;
   busy = true;
   try { data = await invoke("snapshot"); } catch { return; } finally { busy = false; }
+  if (!cpuFirst) { cpuHist.push(Math.min(100, Math.max(0, data.cpu))); if (cpuHist.length > HIST) cpuHist.shift(); }
+  cpuFirst = false;
   if (sel != null && sel > 0 && !data.procs.some((p) => p.pid === sel)) sel = null;
   // Tab-Ansicht: Tabelle nur bei neuen Tab-Daten neu zeichnen (pollTabs), sonst Leiste und Fußzeile
   if (view === "tabs") { if (!sideHover) renderSide(); renderFooter(); pollTabs(); }
@@ -346,9 +384,11 @@ function dialog(html, onMount) {
   $("dlg").innerHTML = html;
   $("dlgwrap").hidden = false;
   onMount?.($("dlg"));
-  ($("dlg").querySelector("button.primary") ?? $("dlg").querySelector("button"))?.focus();
+  // Fokus auf den Knopf, aber lange Dialoge (Über, Hinweise) beginnen oben
+  ($("dlg").querySelector("button.primary") ?? $("dlg").querySelector("button"))?.focus({ preventScroll: true });
+  $("dlg").scrollTop = 0;
 }
-const closeDlg = () => ($("dlgwrap").hidden = true);
+const closeDlg = () => { $("dlgwrap").hidden = true; };
 let toastT;
 function toast(msg) { const e = $("toast"); e.textContent = msg; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (e.hidden = true), 3500); }
 
@@ -381,17 +421,41 @@ async function endSelected() {
 function settings() {
   const sel2 = (id, opts, cur) => `<select id="${id}">${opts.map(([v, l]) => `<option value="${v}"${v === cur ? " selected" : ""}>${l}</option>`).join("")}</select>`;
   dialog(`<h3>${t("set-title")}</h3>
-    <label>${t("set-language")} ${sel2("sLang", [["de", "Deutsch"], ["en", "English"]], L ? "en" : "de")}</label>
+    <label>${t("set-language")} ${sel2("sLang", [["system", t("set-theme-system")], ["de", "Deutsch"], ["en", "English"]], lang)}</label>
     <label>${t("set-theme")} ${sel2("sTheme", [["system", t("set-theme-system")], ["light", t("set-theme-light")], ["dark", t("set-theme-dark")]], theme)}</label>
     <label>${t("set-interval")} ${sel2("sInt", [1, 2, 5, 10].map((n) => [String(n), String(n)]), String(intervalS))}</label>
     <label><input type="checkbox" id="sConf"${confirmAlways ? " checked" : ""}> ${t("set-confirm")}</label>
     <p style="color:var(--muted)">${t("net-unavailable")}</p>
     <div class="acts"><button class="btn primary" id="sOk">${t("set-close")}</button></div>`, () => {
     $("sOk").onclick = () => {
-      L = $("sLang").value === "en" ? 1 : 0; theme = $("sTheme").value; intervalS = Number($("sInt").value); confirmAlways = $("sConf").checked;
-      store.set("lang", L ? "en" : "de"); store.set("theme", theme); store.set("interval", String(intervalS)); store.set("confirm", confirmAlways ? "1" : "0");
+      lang = $("sLang").value; L = langIdx(); theme = $("sTheme").value; intervalS = Number($("sInt").value); confirmAlways = $("sConf").checked;
+      store.set("lang", lang); store.set("theme", theme); store.set("interval", String(intervalS)); store.set("confirm", confirmAlways ? "1" : "0");
       closeDlg(); applyStatic(); schedule(); render();
     };
+  });
+}
+
+function about() {
+  const mail = ["office", "software.solutions.foryou.at"].join("@");
+  const guide = [1, 2, 3, 4].map((i) => `<li>${esc(t("about-guide-" + i))}</li>`).join("");
+  dialog(`<h3>${t("menu-about")}</h3><p>${t("about-text")}</p><p>${appVer ? verHtml(appVer) : ""}</p><h4>${t("about-guide-h")}</h4><ul>${guide}</ul>
+    <h4>${t("privacy-h")}</h4><p>${esc(t("privacy-local"))}</p>
+    <p>${esc(t("privacy-rights"))}</p>
+    <h4>${t("about-legal-h")}</h4><p>${esc(t("about-legal", { mail: "\u0000" })).replace("\u0000", `<button class="lnk" id="aMail">${t("about-mail-show")}</button>`)}</p><p>${t("about-license")} <button class="lnk" id="aNotice">${t("notice-h")}</button></p><div class="acts"><button class="btn primary" id="aOk">${t("set-close")}</button></div>`, () => {
+    $("aOk").onclick = closeDlg; $("aMail").onclick = (e) => e.currentTarget.replaceWith(mail); $("aNotice").onclick = notice;
+  });
+}
+
+// Zeigt die Datei NOTICE: Überschriften (Zeile mit === oder --- darunter) und Absätze.
+async function notice() {
+  const txt = await invoke("notice_text").catch(() => "");
+  const html = txt.replace(/\r/g, "").trim().split(/\n\s*\n/).map((b) => {
+    const l = b.split("\n"), h = /^[-=]+$/.test(l[1]?.trim() ?? "");
+    const body = l.slice(h ? 2 : 0).join(" ");
+    return (h ? `<h4>${esc(l[0])}</h4>` : "") + (body ? `<p>${esc(body)}</p>` : "");
+  }).join("");
+  dialog(`<h3>${t("notice-h")}</h3>${html}<div class="acts"><button class="btn" id="nBack">${t("notice-back")}</button><button class="btn primary" id="nOk">${t("set-close")}</button></div>`, () => {
+    $("nOk").onclick = closeDlg; $("nBack").onclick = about;
   });
 }
 
@@ -519,12 +583,7 @@ $("menu").addEventListener("click", (e) => {
   $("menu").hidden = true;
   if (mv) setView(mv);
   if (m === "settings") settings();
-  if (m === "about") {
-    const mail = ["office", "software.solutions.foryou.at"].join("@");
-    const guide = [1, 2, 3, 4].map((i) => `<li>${esc(t("about-guide-" + i))}</li>`).join("");
-    dialog(`<h3>${t("menu-about")}</h3><p>${t("about-text")}</p><p id="aVer"></p><h4>${t("about-guide-h")}</h4><ul>${guide}</ul><h4>${t("about-legal-h")}</h4><p>${esc(t("about-legal", { mail: "\u0000" })).replace("\u0000", `<button class="lnk" id="aMail">${t("about-mail-show")}</button>`)}</p><p>${t("about-license")}</p><div class="acts"><button class="btn primary" id="aOk">${t("set-close")}</button></div>`, () => { $("aOk").onclick = closeDlg; $("aMail").onclick = (e) => e.currentTarget.replaceWith(mail); });
-    window.__TAURI__?.app?.getVersion().then((v) => { const e = $("aVer"); if (e) e.textContent = t("about-version", { v }); }).catch(() => {});
-  }
+  if (m === "about") about();
 });
 document.addEventListener("keydown", (e) => {
   // Offenes Menü oder Kontextmenü: keine Tastenkürzel der Tabelle (Entf würde sonst den markierten Prozess beenden)
@@ -593,6 +652,11 @@ appWin?.onFocusChanged(({ payload }) => $("win").classList.toggle("inactive", !p
 syncMax();
 
 applyStatic();
-window.__TAURI__?.app?.getVersion().then((v) => { $("hVer").textContent = v; }).catch(() => {});
+// Erst zeigen, wenn Sprache und Darstellung feststehen (kein Aufblitzen); sonst zeigt Rust das Fenster nach 3 s.
+appWin?.show().catch(() => {});
+window.__TAURI__?.app?.getVersion().then((v) => { appVer = v; applyStatic(); }).catch(() => {});
+window.addEventListener("languagechange", () => { if (lang === "system") { L = langIdx(); applyStatic(); render(); } });
 poll(); setTimeout(poll, 400);
 schedule();
+// Nutzungsstatistik im Hintergrund, sobald das Hauptfenster offen ist
+setTimeout(() => invoke("usage_begin").catch(() => {}), 500);

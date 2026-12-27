@@ -1,8 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-// Alltaskmanager: lokal, ohne Telemetrie, ohne Netzwerkzugriff.
+// Alltaskmanager: Prozesse und Tabs bleiben lokal; ins Netz geht nur die Nutzungsstatistik (usage.rs).
 
 mod browsers;
 mod tabs;
+mod usage;
 mod winapi;
 
 use serde::Serialize;
@@ -264,7 +265,20 @@ async fn firefox_load() -> Result<Vec<tabs::Load>, String> {
     tauri::async_runtime::spawn_blocking(move || tabs::firefox_load(exe)).await.map_err(|e| e.to_string())?
 }
 
+/// Inhalt der Datei NOTICE (Urheber, Lizenz, Nutzungsstatistik) für den Knopf „Hinweise“.
+#[tauri::command]
+fn notice_text() -> &'static str {
+    include_str!("../../NOTICE")
+}
+
+/// Hauptfenster offen: Statistik im Hintergrund.
+#[tauri::command]
+fn usage_begin() {
+    usage::begin();
+}
+
 fn main() {
+    usage::start_clock();
     let installed = browsers::installed();
     let mut sys = System::new();
     sys.refresh_cpu_usage();
@@ -279,16 +293,27 @@ fn main() {
     });
     tauri::Builder::default()
         .manage(state)
-        .invoke_handler(tauri::generate_handler![snapshot, end_process, get_priority, set_priority, list_tabs, activate_tab, firefox_load])
+        .invoke_handler(tauri::generate_handler![snapshot, end_process, get_priority, set_priority, list_tabs, activate_tab, firefox_load, usage_begin, notice_text])
         .setup(|app| {
             if let Some(w) = app.get_webview_window("main") {
                 fit_work_area(&w);
-                let _ = w.show();
+                // Die Oberfläche zeigt das Fenster, sobald Sprache und Darstellung stehen; zur Sicherheit spätestens nach 3 s.
+                std::thread::spawn(move || {
+                    std::thread::sleep(std::time::Duration::from_secs(3));
+                    if !w.is_visible().unwrap_or(true) {
+                        let _ = w.show();
+                    }
+                });
             }
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("Alltaskmanager konnte nicht gestartet werden");
+        .build(tauri::generate_context!())
+        .expect("Alltaskmanager konnte nicht gestartet werden")
+        .run(|_, ev| {
+            if let tauri::RunEvent::Exit = ev {
+                usage::on_exit();
+            }
+        });
 }
 
 /// Startgröße 1180×720 (logisch), aber nie größer als der Arbeitsbereich des Bildschirms

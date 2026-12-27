@@ -1,5 +1,27 @@
 [
   {
+    "version": "1.0.2",
+    "date": "2026-12-27",
+    "new": [
+      { "de": ["CPU-Verlauf", "die Kachel „Prozessor“ zeigt die letzten 60 Messwerte, mit Textalternative für Bildschirmleser"],
+        "en": ["CPU history", "the “Processor” tile shows the last 60 readings, with a text alternative for screen readers"] },
+      { "de": ["Sprache wie System", "neue Auswahl „Wie System“, voreingestellt; jede andere Systemsprache als Deutsch ergibt Englisch"],
+        "en": ["Language as system", "new choice “Same as system”, preset; any system language other than German results in English"] },
+      { "de": ["Version in der Kopfzeile", "immer neben dem Namen, bei schmalem Fenster nur die Nummer"],
+        "en": ["Version in the header", "always next to the name, only the number in narrow windows"] }
+    ],
+    "improved": [
+      { "de": ["Darstellung", "„Wie Windows“ heißt jetzt „Wie System“"],
+        "en": ["Appearance", "“Same as Windows” is now called “Same as system”"] },
+      { "de": ["Über Alltaskmanager", "mit Datenschutzteil und Knopf „Hinweise“, der Name steht nur noch einmal da"],
+        "en": ["About Alltaskmanager", "with a privacy section and a “Notices” button, the name appears only once"] },
+      { "de": ["Setup auf Deutsch", "Setup und Deinstallation sprechen Dich durchgehend mit Du an"],
+        "en": ["German setup", "setup and uninstall use the informal “Du” throughout"] },
+      { "de": ["Einheiten", "„%“ und „MB“ brechen nicht mehr von der Zahl weg"],
+        "en": ["Units", "“%” and “MB” no longer wrap away from the number"] }
+    ]
+  },
+  {
     "version": "1.0.1",
     "date": "2026-12-25",
     "new": [

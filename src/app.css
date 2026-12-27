@@ -36,16 +36,19 @@ body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-u
 .hd .cap button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
 .win.inactive .hd .cap button:not(:hover) { color: rgba(255,255,255,.6); }
 #menu { right: 142px; top: 42px; }  /* Id, damit die spätere .menu-Regel es nicht überschreibt */
-@media (max-width: 960px) { .hd .brand small { display: none; } }
-@media (max-width: 880px) { .hd { gap: 8px; } .hd .brand .nm { display: none; } .hd .cap { margin-left: 0; } #menu { right: 146px; } }
-@media (max-width: 700px) { .hd { gap: 6px; } .hd .views { gap: 0; } .hd .views button { padding: 4px 6px; } #menu { right: 144px; } }
-/* Unter 640 px (halbseitig angedockt bei 150 und 200 %): Ansichten stehen im Menü. Das Logo wird nie schmaler. */
+/* Version immer sichtbar (CI: auf jeder Seite an derselben Stelle); schmal nur die Nummer */
+.vs { display: none; }
+.beta { font-weight: 600; background: var(--sand); color: var(--head); border-radius: 4px; padding: 0 4px; }
+@media (max-width: 960px) { .hd .brand .vl { display: none; } .hd .brand .vs { display: inline; } }
+@media (max-width: 900px) { .hd { gap: 8px; } .hd .brand .nm { display: none; } .hd .cap { margin-left: 0; } #menu { right: 146px; } }
+@media (max-width: 700px) { .hd { gap: 6px; } #menu { right: 144px; } }
+/* Unter 780 px (auch halbseitig angedockt bei 150 und 200 %): Ansichten stehen im Menü, damit auf Englisch mit Version und Beta alle Knöpfe Platz haben. Das Logo wird nie schmaler. */
 .hd .brand { flex: none; }
 .menu .mv { display: none; }
 .menu [data-mv] { position: relative; padding-left: 30px; }
 .menu [data-mv][aria-checked="true"] { font-weight: 600; }
 .menu [data-mv][aria-checked="true"]::before { content: "✓"; position: absolute; left: 10px; }
-@media (max-width: 639px) {
+@media (max-width: 779px) {
   .hd .views { display: none; }
   .hd .search { flex: 1 1 32px; min-width: 32px; padding: 4px 6px; }
   .hd .drag { flex: 0 0 24px; }
@@ -67,6 +70,8 @@ body { margin: 0; padding: 0; height: 100vh; font: 14px/1.5 "Segoe UI", system-u
 .side .sep { height: 1px; background: var(--line); margin: 6px 4px; }
 .side .collapse { all: unset; cursor: pointer; color: var(--muted); font-size: 12px; padding: 6px 8px; display: block; }
 .body.collapsed .side .nm, .body.collapsed .side .sum, .body.collapsed .side .off, .body.collapsed .side .lbl { display: none; }
+.body.collapsed .side { padding: 6px 4px; overflow-x: hidden; scrollbar-width: none; }  /* schmale Leiste: keine Rollbalken über den Symbolen, Mausrad rollt weiter */
+.body.collapsed .side .tbtn { grid-template-columns: 24px; padding: 6px 4px; }
 
 .tablewrap { overflow: auto; min-width: 0; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
@@ -102,6 +107,12 @@ td.name { display: flex; align-items: center; gap: 6px; max-width: 420px; overfl
 .tile .v { font-size: 26px; font-weight: 600; }
 .tile .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 6px; }
 .tile .bar i { display: block; height: 100%; background: var(--load-low); }
+.tile .hist { height: 56px; margin: 8px 0 6px; border-block: 1px solid var(--line); }
+.tile .hist svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tile .hist .mid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.tile .hist polygon { fill: var(--load-low); opacity: .18; }
+.tile .hist polyline { fill: none; stroke: var(--load-low); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tile .hist :is(.mid, polyline) { vector-effect: non-scaling-stroke; }
 .tile ol { margin: 6px 0 0; padding-left: 18px; }
 
 .dlgwrap { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; z-index: 10; }

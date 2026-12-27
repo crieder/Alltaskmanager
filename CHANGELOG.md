@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.0.2 (2026-12-27)
+- Leistung: Die Kachel „Prozessor“ zeigt den Verlauf der letzten 60 Messwerte, mit Textalternative für Bildschirmleser.
+- Sprache: neue Auswahl „Wie System“, voreingestellt; jede andere Systemsprache als Deutsch ergibt Englisch.
+- Darstellung: „Wie Windows“ heißt jetzt „Wie System“.
+- Die Version steht immer in der Kopfzeile neben dem Namen, bei schmalem Fenster nur die Nummer; Vorabfassungen tragen „Beta n“.
+- „Über Alltaskmanager“ mit Datenschutzteil und Knopf „Hinweise“; der Name steht dort nur noch einmal.
+- Setup und Deinstallation sprechen Dich auf Deutsch durchgehend mit Du an.
+- Einheiten wie „%“ und „MB“ brechen nicht mehr von der Zahl weg.
+
 ## 1.0.1 (2026-12-25)
 - Neues Logo: Prozessor mit Pulslinie, in Programm, Installer, Kopfleiste und README.
 - Eigene Titelleiste mit Minimieren, Maximieren und Schließen; der Name steht nur noch einmal da.
